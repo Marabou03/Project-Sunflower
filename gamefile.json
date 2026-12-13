@@ -1,0 +1,33 @@
+{
+  "name": "Plants VS Zombies: Heroes",
+  "deckBuilding": {
+    "mainFilters": ["class", "cost", "type"],
+    "formats": [
+      { "title": "Standard format", "gameplay": "Standard" }
+    ]
+  },
+  "gameplay": {
+    "Standard": {
+      "mulligan": { 
+        "startingHandSize": 4 
+      },
+      "newTurn": { 
+        "drawPerTurn": 1 
+      },
+      "countersStartingValues": [],
+      "sections": {
+        "layout": {
+          "direction": "column",
+          "content": [{ "section": "Board" }]
+        },
+        "sectionsDict": {
+          "Board": { "isHidden": "no", "height": 20, "alignment": "CENTER" }
+        }
+      }
+    }
+  },
+  "cards": {
+    "dataUrl": "https://example.com/cards.json",
+    "cardBack": "https://example.com/card-back.jpg"
+  }
+}
