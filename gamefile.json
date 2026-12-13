@@ -3,27 +3,61 @@
   "deckBuilding": {
     "mainFilters": ["class", "cost", "type"],
     "formats": [
-      { "title": "Standard format", "gameplay": "Standard" }
+      { "title": "Standard format",
+        "gameplay": "Standard",
+        "deckRuleSet": "Standard" }
     ]
   },
   "gameplay": {
     "Standard": {
       "mulligan": { 
-        "startingHandSize": 4 
+        "startingHandSize": 4,
+        "mulliganCycle": {
+            "selectionRange": {
+                "min": 0, 
+                "max": 4
+            },
+            "steps": ["toBottom", "draw"],
+            "keepCardsOrder": true
+        }
       },
       "newTurn": { 
+        "sharedTurn": true,
+        "drwaOnStart": false,
         "drawPerTurn": 1 
       },
-      "countersStartingValues": [],
+      "countersStartingValues": [20],
+      "draggableTokens": [
+        { "id": "amphibious", "name": "Amphibious", "image": "link"},
+        { "id": "bullseye", "name": "Bullseye", "image": "link"},
+        { "id": "deadly", "name": "Deadly", "image": "link"},
+        { "id": "double-strike", "name": "Double Strike", "image": "link"},
+        { "id": "frenzy", "name": "Frenzy", "image": "link"},
+        { "id": "overshoot", "name": "Overshoot", "image": "link"},
+        { "id": "strikethrough", "name": "Strikethrough", "image": "link"},
+        { "id": "team-up", "name": "Team-Up", "image": "link"},
+        { "id": "untrickable", "name": "Untrickable", "image": "link"}
+      ],
       "sections": {
         "layout": {
           "direction": "column",
-          "content": [{ "section": "Board" }]
+          "content": [
+            { "section": "Board" },
+            { "section": "Team-Up"}
+        ]
         },
         "sectionsDict": {
           "Board": { "isHidden": "no", "height": 20, "alignment": "CENTER" }
         }
       }
+    }
+  },
+  "deckRuleSet": {
+    "Standard": {
+        "general": { "min": 40, "maxPerCard": 4}, 
+        "categories": [
+            { "category": "Superpowers", "min": 4, "max": 4, "maxPerCard": 1}
+        ]
     }
   },
   "cards": {
